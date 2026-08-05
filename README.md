@@ -1,39 +1,43 @@
-# QuickSplit Video 🎬✂️
+# Smart Video Splitter 🎬✂️ `v0.2.0` (Versão 2)
 
-Aplicativo desktop simples, ultrarrápido e eficiente para dividir arquivos de vídeo em várias partes sem nenhuma perda de qualidade, utilizando o recurso **Stream Copy** do FFmpeg (`-c copy`).
+Aplicativo desktop simples, ultrarrápido e eficiente para dividir vídeos em várias partes sem nenhuma perda de qualidade, utilizando o recurso **Stream Copy** do FFmpeg (`-c copy`).
 
-Desenvolvido em Python com foco em baixo consumo de memória RAM (~25-30 MB) e alto desempenho para notebooks.
+Desenvolvido em Python com foco em baixo consumo de memória RAM (~25-35 MB) e alto desempenho para notebooks.
 
 ---
 
-## 🌟 Funcionalidades
+## 🌟 Novas Funcionalidades na Versão 2 (v0.2.0)
 
-- **Sem Perda de Qualidade (Stream Copy)**: O vídeo é cortado diretamente nos quadros-chave sem re-codificação de áudio ou vídeo.
-- **Divisão por Número de Partes**: Define em quantas partes iguais você deseja dividir o vídeo.
-- **Divisão por Tempo**: Define a duração máxima exata de cada segmento (ex: `00:05:00` para 5 minutos por parte).
-- **Interface Gráfica Intuitiva**: Tema escuro moderno, fácil de navegar e responsivo.
-- **Barra de Progresso em Tempo Real**: Acompanhe o progresso e o status da divisão.
-- **Tratamento Claro de Erros**: Mensagens detalhadas em caso de arquivos inválidos ou ausência do FFmpeg.
-- **Executável Portátil (.exe)**: Roda sem necessidade de instalar o Python no computador.
+1. **Arrastar e Soltar (Drag & Drop)**: Arraste arquivos de vídeo ou pastas inteiras diretamente para a janela do aplicativo para adicioná-los à fila de processamento.
+2. **Fila de Processamento em Lote (Batch Queue)**:
+   - Tabela organizada (Treeview) exibindo nome do arquivo, duração, tamanho e status real (*Pendente*, *Processando*, *Concluído*, *Erro*).
+   - Botões para adicionar múltiplos vídeos, adicionar pastas inteiras, remover selecionados e limpar a fila.
+3. **Barra de Progresso Dupla**:
+   - Progresso Geral da Fila (ex: Vídeo 2 de 5 - 40%).
+   - Progresso em Tempo Real da Parte/Segmento do Vídeo Atual.
+4. **Salvar Configurações Automaticamente (`settings.json`)**:
+   - Lembra automaticamente a pasta de saída utilizada, o modo de divisão escolhido (partes vs. duração), e os últimos valores digitados.
+5. **Tratamento de Erros Resiliente**:
+   - Se um vídeo da fila estiver corrompido ou com erro, o app registra o motivo, marca o status do item e continua o processamento dos vídeos restantes da fila sem interromper a execução.
 
 ---
 
 ## 📁 Estrutura do Projeto
 
-O projeto foi organizado de forma limpa e modular em arquivos separados:
-
 ```text
 video_splitter/
-├── main.py            # Ponto de entrada da aplicação
-├── gui.py             # Interface gráfica (Tkinter/ttk com tema Dark)
-├── splitter.py        # Motor de divisão de vídeos (integração subprocess com FFmpeg)
-├── ffmpeg_utils.py    # Utilitários de busca de binários e leitura de metadados
-├── config.py          # Cores do tema, constantes e extensões suportadas
-├── build.py           # Script automatizado para gerar o executável (.exe)
-├── requirements.txt   # Dependências do projeto
-├── README.md          # Documentação do projeto
-└── tests/             # Suíte de testes unitários
-    └── test_splitter.py
+├── main.py              # Ponto de entrada da aplicação
+├── gui.py               # Interface gráfica v2 (Tkinter/ttk, Drag & Drop windnd, Fila de Vídeos, Barra Dupla)
+├── splitter.py          # Motor de divisão de vídeos (individual e lote com resiliência a erros)
+├── settings_manager.py  # Gerenciador de persistência de configurações (settings.json)
+├── ffmpeg_utils.py      # Utilitários de localização do FFmpeg/FFprobe e metadados de vídeo
+├── config.py            # Cores do tema, constantes e configurações v0.2.0
+├── build.py             # Script de compilação automatizada com PyInstaller
+├── requirements.txt     # Dependências (pyinstaller, windnd, tkinterdnd2)
+├── README.md            # Documentação completa
+└── tests/               # Suíte de testes unitários
+    ├── test_splitter.py
+    └── test_settings.py
 ```
 
 ---
@@ -43,44 +47,35 @@ video_splitter/
 ### Pré-requisitos
 
 1. **Python 3.8+** instalado.
-2. **FFmpeg**: O aplicativo precisa do executável `ffmpeg.exe`. 
-   - Se o FFmpeg estiver instalado no `PATH` do sistema, o app o detectará automaticamente.
-   - Caso contrário, você pode clicar no botão **"Localizar ffmpeg.exe"** na própria interface do app e indicar a pasta onde o `ffmpeg.exe` está guardado.
-
-### Passos
-
-1. Instale as dependências (opcional, apenas para compilar o executável):
+2. Dependências:
    ```bash
    pip install -r requirements.txt
    ```
 
-2. Execute a aplicação:
-   ```bash
-   python main.py
-   ```
+### Execução
+
+```bash
+python main.py
+```
 
 ---
 
 ## 🛠️ Como Gerar o Executável (.exe)
 
-O projeto inclui um script automatizado (`build.py`) usando o PyInstaller.
-
-Para compilar e gerar o arquivo `QuickSplitVideo.exe`:
+Para compilar a Versão 2 no arquivo autônomo `SmartVideoSplitter.exe`:
 
 ```bash
 python build.py
 ```
 
-Após a execução, o arquivo executável estará disponível na pasta `dist/`:
+O arquivo gerado estará localizado em:
 ```text
-dist/QuickSplitVideo.exe
+dist/SmartVideoSplitter.exe
 ```
-
-O executável é 100% autônomo (não necessita de instalações adicionais do Python).
 
 ---
 
-## 💡 Dicas de Desempenho e Uso
+## 💡 Dicas de Uso
 
-- **Desempenho**: Como a aplicação usa o modo `-c copy`, a velocidade de divisão depende quase exclusivamente da velocidade de leitura/escrita do seu disco (SSD/HD). O consumo de memória RAM do aplicativo é insignificante.
-- **FFmpeg**: Para obter o `ffmpeg.exe` para Windows se não tiver instalado, baixe uma versão portable no site oficial [ffmpeg.org](https://ffmpeg.org/download.html) ou [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) e selecione a pasta pelo botão na interface.
+- **Drag & Drop**: Basta arrastar qualquer arquivo de vídeo (ou pasta) do Windows Explorer para dentro da janela do aplicativo.
+- **Stream Copy**: Todos os cortes utilizam `-c copy`, garantindo divisão em segundos sem recodificação e zero perda de qualidade.

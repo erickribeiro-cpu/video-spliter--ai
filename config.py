@@ -1,19 +1,21 @@
 """
-Configuration file for QuickSplit Video application.
+Configuration file for Smart Video Splitter application v0.2.0.
 Contains constants, file filter definitions, UI theme configurations, and defaults.
 """
 
 import os
 import sys
 
-APP_NAME = "QuickSplit Video"
-APP_VERSION = "1.0.0"
+APP_NAME = "Smart Video Splitter"
+APP_VERSION = "0.2.0"
 APP_AUTHOR = "Antigravity AI"
 
 # Default window settings
 WINDOW_TITLE = f"{APP_NAME} v{APP_VERSION}"
-WINDOW_MIN_WIDTH = 680
-WINDOW_MIN_HEIGHT = 580
+WINDOW_MIN_WIDTH = 750
+WINDOW_MIN_HEIGHT = 650
+
+SETTINGS_FILE_NAME = "settings.json"
 
 # Supported video extensions
 SUPPORTED_EXTENSIONS = (
@@ -45,5 +47,5 @@ FFPROBE_BINARY_NAME = "ffprobe.exe" if sys.platform == "win32" else "ffprobe"
 def get_base_dir() -> str:
     """Get absolute path to resource, works for dev and for PyInstaller bundle."""
     if getattr(sys, 'frozen', False):
-        return sys._MEIPASS
+        return os.path.dirname(sys.executable)
     return os.path.dirname(os.path.abspath(__file__))

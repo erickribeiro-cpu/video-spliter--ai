@@ -1,5 +1,5 @@
 """
-Build script for packaging QuickSplit Video into a single-file Windows Executable (.exe)
+Build script v0.2.0 for packaging Smart Video Splitter into a single-file Windows Executable (.exe)
 using PyInstaller.
 """
 
@@ -10,10 +10,10 @@ import shutil
 
 def build_exe():
     print("==================================================")
-    print(" Building QuickSplit Video Standalone Executable ")
+    print(" Building Smart Video Splitter v0.2.0 (.exe) ")
     print("==================================================")
 
-    # Check if pyinstaller is installed
+    # Check PyInstaller
     try:
         import PyInstaller
         print(f"Using PyInstaller version {PyInstaller.__version__}")
@@ -24,16 +24,16 @@ def build_exe():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     main_script = os.path.join(base_dir, "main.py")
     dist_dir = os.path.join(base_dir, "dist")
-    build_dir = os.path.join(base_dir, "build")
 
-    # PyInstaller command flags
     cmd = [
         sys.executable,
         "-m", "PyInstaller",
-        "--noconsole",            # Windows GUI application (no CMD window popup)
-        "--onefile",              # Bundle into single executable file
-        "--name=QuickSplitVideo", # Output executable name
-        "--clean",                # Clean PyInstaller cache before building
+        "--noconsole",                # Windows GUI app (hide CMD window)
+        "--onefile",                  # Bundle into single executable file
+        "--name=SmartVideoSplitter",  # Executable name
+        "--hidden-import=windnd",     # Ensure windnd drag-and-drop module is bundled
+        "--hidden-import=tkinterdnd2",
+        "--clean",                    # Clean cache
         main_script
     ]
 
@@ -41,9 +41,9 @@ def build_exe():
     result = subprocess.run(cmd, cwd=base_dir)
 
     if result.returncode == 0:
-        exe_path = os.path.join(dist_dir, "QuickSplitVideo.exe")
+        exe_path = os.path.join(dist_dir, "SmartVideoSplitter.exe")
         print("\n==================================================")
-        print(" BUILD CONCLUÍDO COM SUCESSO! ")
+        print(" BUILD CONCLUÍDO COM SUCESSO (v0.2.0)! ")
         print(f" Executável gerado em: {exe_path}")
         print("==================================================")
     else:
