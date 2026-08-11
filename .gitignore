@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller / Build artifacts
+build/
+dist/
+*.spec
+
+# Local executables and binaries
+ffmpeg.exe
+ffprobe.exe
+
+# Local settings and user caches
+settings.json
+.cache/
+.vscode/
+.idea/
